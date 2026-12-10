@@ -32,3 +32,5 @@ To simplify resume evaluation and help job seekers understand their strengths, i
 ---
 
 **Built with passion to make career preparation smarter!**
+
+![image alt](https://github.com/omautade1212-png/AI-Career-Intelligence/blob/93206a553731e96b0ac62daafb5d6f79e94ebeec/WhatsApp%20Image%202026-12-11%20at%2012.13.35%20AM.jpeg)

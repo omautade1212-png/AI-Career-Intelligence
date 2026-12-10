@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #fbfcfe;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Shared ambient design system (behind all pages, non-interactive) */
+.app-ambient-grid {
+  background-image:
+    linear-gradient(to right, rgba(79, 70, 229, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 70, 229, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 30%, transparent 100%);
+}
+
+/* Native View Transitions API: cross-dissolve + subtle vertical push */
+.app-page-stage {
+  view-transition-name: page-content;
+}
+
+@keyframes app-vt-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes app-vt-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+::view-transition-old(page-content) {
+  animation: app-vt-out 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-new(page-content) {
+  animation: app-vt-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
+    animation: none !important;
+  }
+}
+
+/* Fallback CSS page entrance for browsers without startViewTransition */
+@keyframes app-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.app-page-enter {
+  animation: app-page-enter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Indeterminate loading progress shimmer on Analyze page */
+@keyframes app-shimmer-slide {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(260%, 0, 0);
+  }
+}
+
+.app-shimmer-bar {
+  animation: app-shimmer-slide 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Bidirectional Scroll Reveal transitions (compositor properties only) */
+.app-reveal {
+  transition-property: opacity, transform, clip-path;
+  transition-duration: 520ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-reveal-hidden-down {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.app-reveal-hidden-up {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
+}
+
+.app-reveal-mask-hidden-down {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  clip-path: inset(0 0 12% 0 round 16px);
+}
+
+.app-reveal-mask-hidden-up {
+  opacity: 0;
+  transform: translate3d(0, -12px, 0);
+  clip-path: inset(12% 0 0 0 round 16px);
+}
+
+.app-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  clip-path: inset(0 0 0 0 round 16px);
+}
+
+@media (max-width: 767px) {
+  .app-reveal {
+    transition-duration: 380ms;
+  }
+  .app-reveal-mask-hidden-down,
+  .app-reveal-mask-hidden-up {
+    clip-path: none;
+  }
+  .app-reveal-visible {
+    clip-path: none;
+  }
+}
+
+/* Homepage-scoped visual depth & compositor-only animations */
+.home-cta-grid {
+  background-image:
+    linear-gradient(to right, rgba(165, 180, 252, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(165, 180, 252, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 90% at 50% 50%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 90% at 50% 50%, #000 30%, transparent 100%);
+}
+
+@keyframes home-orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+}
+
+@keyframes home-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(12deg) rotateY(-14deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotateX(15deg) rotateY(-10deg);
+  }
+}
+
+@keyframes home-preview-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes home-cta-glow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(24px, -12px, 0) scale(1.08);
+    opacity: 0.65;
+  }
+}
+
+.home-orb-animate {
+  animation: home-orb-drift 14s ease-in-out infinite;
+}
+
+.home-orb-animate-delayed {
+  animation: home-orb-drift 18s ease-in-out 2s infinite reverse;
+}
+
+.home-shape-float {
+  animation: home-float-slow 9s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .home-preview-float {
+    animation: home-preview-float 7s ease-in-out infinite;
+  }
+}
+
+.home-cta-glow-animate {
+  animation: home-cta-glow 12s ease-in-out infinite;
+}

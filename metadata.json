@@ -1,0 +1,6 @@
+{
+  "name": "AI Career Intelligence",
+  "description": "Your Resume. Your Career. Powered by Intelligence. Discover your resume strength, identify missing skills, and improve your job compatibility with AI-powered career analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
